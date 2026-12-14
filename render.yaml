@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: kimo-assistant
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KIMO_CITY
+        value: Ocaña
+      - key: KIMO_AUTH_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

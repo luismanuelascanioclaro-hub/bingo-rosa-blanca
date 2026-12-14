@@ -1,0 +1,19 @@
+{
+  "name": "kimo-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KIMO — Asistente personal estilo Jarvis (Cerebro 24/7 + PWA Android/PC + Agente Windows)",
+  "workspaces": [
+    "shared",
+    "server",
+    "web",
+    "pc-agent"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace=@kimo/server",
+    "dev:web": "npm run dev --workspace=@kimo/web",
+    "dev:pc": "npm run dev --workspace=@kimo/pc-agent",
+    "build": "npm run build --workspace=@kimo/shared && npm run build --workspace=@kimo/server && npm run build --workspace=@kimo/pc-agent && npm run build --workspace=@kimo/web",
+    "typecheck": "npm run typecheck --workspace=@kimo/shared && npm run typecheck --workspace=@kimo/server && npm run typecheck --workspace=@kimo/pc-agent && npm run typecheck --workspace=@kimo/web"
+  }
+}
